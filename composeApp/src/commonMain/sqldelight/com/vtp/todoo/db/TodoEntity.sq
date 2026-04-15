@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS TodoEntity (
+    id          INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    title       TEXT    NOT NULL DEFAULT '',
+    description TEXT    NOT NULL DEFAULT '',
+    isDone      INTEGER NOT NULL DEFAULT 0,
+    priority    INTEGER NOT NULL DEFAULT 0,
+    dueDate     INTEGER,
+    createdAt   INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM TodoEntity ORDER BY createdAt DESC;
+
+selectById:
+SELECT * FROM TodoEntity WHERE id = ?;
+
+insert:
+INSERT INTO TodoEntity (title, description, priority, dueDate, createdAt)
+VALUES (?, ?, ?, ?, ?);
+
+selectLastInserted:
+SELECT last_insert_rowid() AS rowId;
+
+updateDone:
+UPDATE TodoEntity SET isDone = ? WHERE id = ?;
+
+updateTodo:
+UPDATE TodoEntity SET title = ?, description = ?, priority = ?, dueDate = ? WHERE id = ?;
+
+delete:
+DELETE FROM TodoEntity WHERE id = ?;
+
+reinsert:
+INSERT OR REPLACE INTO TodoEntity (id, title, description, isDone, priority, dueDate, createdAt)
+VALUES (?, ?, ?, ?, ?, ?, ?);
