@@ -3,6 +3,7 @@ package com.vtp.todoo.presentation.todolist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vtp.todoo.data.repository.TodoRepository
+import com.vtp.todoo.data.settings.SettingsRepository
 import com.vtp.todoo.domain.model.SortOption
 import com.vtp.todoo.domain.model.Todo
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -18,9 +19,19 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class TodoListViewModel(private val repository: TodoRepository) : ViewModel() {
+class TodoListViewModel(
+    private val repository: TodoRepository,
+    private val settingsRepository: SettingsRepository
+) : ViewModel() {
 
-    private val _state = MutableStateFlow(TodoListState())
+    private val _allTodos = MutableStateFlow<List<Todo>>(emptyList())
+    private val _searchQuery = MutableStateFlow("")
+    // Initialise sort from the persisted setting so the list opens with the user's preference
+    private val _sortOption = MutableStateFlow(settingsRepository.defaultSort.value)
+
+    private val _state = MutableStateFlow(
+        TodoListState(sortOption = settingsRepository.defaultSort.value)
+    )
     val state: StateFlow<TodoListState> = _state.asStateFlow()
 
     private val _navigationEvent = Channel<Long>(Channel.BUFFERED)
@@ -28,10 +39,6 @@ class TodoListViewModel(private val repository: TodoRepository) : ViewModel() {
 
     private val _events = Channel<TodoListEvent>(Channel.BUFFERED)
     val events = _events.receiveAsFlow()
-
-    private val _allTodos = MutableStateFlow<List<Todo>>(emptyList())
-    private val _searchQuery = MutableStateFlow("")
-    private val _sortOption = MutableStateFlow(SortOption.CREATED_DATE)
 
     init {
         viewModelScope.launch {

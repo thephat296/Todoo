@@ -53,6 +53,7 @@ kotlin {
             implementation(libs.kotlinx.datetime)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.material.icons.extended)
+            implementation(libs.multiplatform.settings)
         }
         iosMain.dependencies {
             implementation(libs.sqldelight.driver.native)

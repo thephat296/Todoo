@@ -7,3 +7,6 @@ object TodoList
 
 @Serializable
 data class TodoDetail(val todoId: Long)
+
+@Serializable
+object Settings

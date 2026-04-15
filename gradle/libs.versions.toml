@@ -18,10 +18,12 @@ material-icons = "1.7.3"
 koin = "4.2.1"
 navigationCompose = "2.9.2"
 coroutines = "1.10.2"
+multiplatformSettings = "1.1.1"
 datetime = "0.7.1"
 serialization = "1.11.0"
 
 [libraries]
+multiplatform-settings         = { module = "com.russhwolf:multiplatform-settings-no-arg", version.ref = "multiplatformSettings" }
 sqldelight-driver-android  = { module = "app.cash.sqldelight:android-driver",         version.ref = "sqldelight" }
 sqldelight-driver-native   = { module = "app.cash.sqldelight:native-driver",          version.ref = "sqldelight" }
 sqldelight-coroutines      = { module = "app.cash.sqldelight:coroutines-extensions",  version.ref = "sqldelight" }
